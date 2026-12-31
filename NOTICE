@@ -1,0 +1,7 @@
+ELURS
+Copyright (c) 2026 Ahmed Abdeen Hamed and Tamer E. Fandy
+Released under the MIT License (see LICENSE).
+
+The gene names in genrule/lexicon/ come from the HGNC complete set
+(HUGO Gene Nomenclature Committee, https://www.genenames.org),
+downloaded 2026-12-20 and released by HGNC under CC0.

@@ -1,0 +1,52 @@
+# Basic rules: sun, day, time, seasons.
+# Load in the chat with:  load examples/sun_day_seasons.rules
+# Assumptions: meteorological seasons (3 months each); temperate latitudes for warm/cold and day length.
+# Inputs you state as facts: it is morning/noon/afternoon/evening/night, sky is clear,
+#   month is <name>, hemisphere is north/south.
+
+# --- time of day -> sun
+it_morning -> sun_rises_from_east
+it_morning -> it_daytime
+it_noon -> sun_highest
+it_noon -> it_daytime
+it_afternoon -> it_daytime
+it_evening -> sun_sets_in_west
+it_night -> it_nighttime
+it_daytime & sky_clear -> sun_visible
+it_nighttime & sky_clear -> stars_visible
+
+# --- months -> seasons, northern hemisphere
+month_december & hemisphere_north -> season_winter
+month_january & hemisphere_north -> season_winter
+month_february & hemisphere_north -> season_winter
+month_march & hemisphere_north -> season_spring
+month_april & hemisphere_north -> season_spring
+month_may & hemisphere_north -> season_spring
+month_june & hemisphere_north -> season_summer
+month_july & hemisphere_north -> season_summer
+month_august & hemisphere_north -> season_summer
+month_september & hemisphere_north -> season_autumn
+month_october & hemisphere_north -> season_autumn
+month_november & hemisphere_north -> season_autumn
+
+# --- months -> seasons, southern hemisphere
+month_december & hemisphere_south -> season_summer
+month_january & hemisphere_south -> season_summer
+month_february & hemisphere_south -> season_summer
+month_march & hemisphere_south -> season_autumn
+month_april & hemisphere_south -> season_autumn
+month_may & hemisphere_south -> season_autumn
+month_june & hemisphere_south -> season_winter
+month_july & hemisphere_south -> season_winter
+month_august & hemisphere_south -> season_winter
+month_september & hemisphere_south -> season_spring
+month_october & hemisphere_south -> season_spring
+month_november & hemisphere_south -> season_spring
+
+# --- seasons -> day length and weather (temperate latitudes)
+season_winter -> days_short
+season_winter -> nights_long
+season_winter -> weather_cold
+season_summer -> days_long
+season_summer -> nights_short
+season_summer -> weather_warm

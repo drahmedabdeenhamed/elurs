@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELURS</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22 width=%2264%22 height=%2264%22%3E%3Cdefs%3E%3ClinearGradient id=%22elurs-gold%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff3c4%22/%3E%3Cstop offset=%22.3%22 stop-color=%22%23f6c445%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%23b9770e%22/%3E%3Cstop offset=%22.75%22 stop-color=%22%23ffe08a%22/%3E%3Cstop offset=%221%22 stop-color=%22%23a86408%22/%3E%3C/linearGradient%3E%3CradialGradient id=%22elurs-gem%22 cx=%22.35%22 cy=%22.25%22 r=%22.95%22%3E%3Cstop offset=%220%22 stop-color=%22%23f0c8ff%22/%3E%3Cstop offset=%22.35%22 stop-color=%22%23b14ee8%22/%3E%3Cstop offset=%221%22 stop-color=%22%234a0a86%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22elurs-deep%22 cx=%22.5%22 cy=%22.35%22 r=%22.75%22%3E%3Cstop offset=%220%22 stop-color=%22%2324407a%22/%3E%3Cstop offset=%221%22 stop-color=%22%23070d24%22/%3E%3C/radialGradient%3E%3ClinearGradient id=%22elurs-gloss%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff%22 stop-opacity=%22.85%22/%3E%3Cstop offset=%221%22 stop-color=%22%23fff%22 stop-opacity=%220%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill-rule=%22evenodd%22 d=%22M52.33 15.38L54.30 2.76L73.70 2.76L75.67 15.38L90.12 21.37L100.44 13.84L114.16 27.56L106.63 37.88L112.62 52.33L125.24 54.30L125.24 73.70L112.62 75.67L106.63 90.12L114.16 100.44L100.44 114.16L90.12 106.63L75.67 112.62L73.70 125.24L54.30 125.24L52.33 112.62L37.88 106.63L27.56 114.16L13.84 100.44L21.37 90.12L15.38 75.67L2.76 73.70L2.76 54.30L15.38 52.33L21.37 37.88L13.84 27.56L27.56 13.84L37.88 21.37ZM26 64a38 38 0 1 0 76 0a38 38 0 1 0 -76 0Z%22 fill=%22url(%23elurs-gold)%22 stroke=%22%238a5206%22 stroke-width=%221%22/%3E%3Ccircle cx=%2264%22 cy=%2264%22 r=%2239%22 fill=%22url(%23elurs-deep)%22/%3E%3Ccircle cx=%2264%22 cy=%2264%22 r=%2244%22 fill=%22none%22 stroke=%22%23fff6d6%22 stroke-opacity=%22.7%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M31 54H50M31 74H50M84 64H97%22 stroke=%22%2358b8ff%22 stroke-width=%226%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M48 42H62A22 22 0 0 1 62 86H48Z%22 fill=%22url(%23elurs-gem)%22 stroke=%22%23e7b8ff%22 stroke-width=%222.4%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M52 46H62A18 18 0 0 1 79 58C70 62 60 62 52 60Z%22 fill=%22url(%23elurs-gloss)%22/%3E%3C/svg%3E">
+<style>
+:root { color-scheme: light; --bg:#f6f7f9; --card:#fff; --fg:#14181d; --dim:#59636e; --line:#e1e5ea; --panel:#f3f5f8; --accent:#005faf; --on:#fff; --ring:#005faf33;
+  --gene:#005faf; --and:#8700af; --not:#c80000; --ok:#0a7a2a; --okbg:#e5f5ea; --warn:#8a5300; --warnbg:#fdf2dc; --bad:#b3261e; --badbg:#fce9e8; }
+:root[data-theme=dark] { color-scheme: dark; --bg:#0f1215; --card:#181c21; --fg:#e9ecef; --dim:#a1abb6; --line:#2b323a; --panel:#1f252b; --accent:#7db7f0; --on:#0c1a28; --ring:#7db7f044;
+  --gene:#8cc0f5; --and:#d59bf0; --not:#ff8f87; --ok:#7bd196; --okbg:#173022; --warn:#e6b566; --warnbg:#33280f; --bad:#ff9d96; --badbg:#3a1b1a; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+main { max-width: 880px; margin: 0 auto; padding: 32px 20px 72px; }
+header { display:flex; flex-wrap:wrap; gap:14px 24px; align-items:center; justify-content:space-between; margin-bottom:28px; }
+h1 { font-size: 26px; line-height:1.1; letter-spacing:.04em; margin: 0; color:var(--accent); }
+.logo { display:block; height:80px; width:auto; max-width:100%; }
+.logo-name { fill:#06336b; } .logo-line { fill:#26313d; }
+[data-theme=dark] .logo-name { fill:url(#elurs-name); } [data-theme=dark] .logo-line { fill:#dfe7ef; }
+.side { display:flex; gap:10px; align-items:center; }
+#theme { padding:7px 14px; border-radius:10px; font-size:14px; color:var(--dim); white-space:nowrap; }
+header p { margin:4px 0 0; color:var(--dim); font-size:14px; }
+.tabs { display:flex; gap:2px; padding:3px; background:var(--panel); border:1px solid var(--line); border-radius:10px; }
+.tabs button { border:0; background:none; color:var(--dim); padding:6px 16px; border-radius:7px; }
+.tabs button[aria-selected=true] { background:var(--card); color:var(--fg); font-weight:600; box-shadow:0 1px 3px #0002; }
+button, select, input, textarea { font:inherit; color:inherit; }
+button { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 16px; cursor:pointer; }
+button:hover:not(:disabled) { border-color:var(--accent); }
+.tabs button:hover { color:var(--fg); }
+button.main { background:var(--accent); color:var(--on); border-color:var(--accent); font-weight:600; }
+button.main:hover:not(:disabled) { filter:brightness(1.08); }
+button:disabled { opacity:.5; cursor:default; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+label { display:block; font-weight:600; margin-bottom:6px; }
+textarea, input[type=text], select { width:100%; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+textarea:focus, input[type=text]:focus { outline:0; border-color:var(--accent); box-shadow:0 0 0 3px var(--ring); }
+textarea { resize:vertical; }
+select { width:auto; max-width:100%; }
+.row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:12px 0; }
+.dim { color:var(--dim); font-size:14px; }
+p.dim { margin:6px 0; }
+code { font:600 14.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap:anywhere; }
+code .gene { color:var(--gene); } code .and { color:var(--and); } code .not { color:var(--not); }
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; margin-top:12px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+th { text-align:left; font-size:13px; color:var(--dim); }
+th, td { padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+tr:last-child td { border-bottom:0; }
+td { overflow-wrap:anywhere; }
+td:first-child { width:52px; color:var(--dim); font-variant-numeric:tabular-nums; }
+td:nth-child(2) { width:42%; }
+.rule + .rule { margin-top:8px; }
+.read { color:var(--ok); } .warn { color:var(--warn); } .bad { color:var(--bad); }
+.text { max-height:7.5em; overflow:auto; white-space:pre-wrap; }
+#oneout:not(:empty) { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-top:16px; }
+#log { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px; height:380px; overflow:auto; white-space:pre-wrap; font:14px/1.5 ui-monospace, Menlo, monospace; }
+#log b { display:block; margin-top:10px; }
+.asker { display:flex; gap:8px; margin:0; }
+.asker input[type=text] { padding:13px 16px; font-size:17px; border-radius:10px; }
+.asker button { padding:0 24px; border-radius:10px; }
+#modelrow { margin:14px 0 0; gap:8px; }
+#modelrow label { margin:0; font-weight:400; }
+#model { padding:4px 10px; font-size:14px; }
+#modelhint a { color:var(--accent); }
+#genebox { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:14px 0 6px; }
+#genes { display:contents; }
+#genes label { display:inline-flex; margin:0; cursor:pointer; }
+#genes input { position:absolute; opacity:0; width:1px; height:1px; }
+#genes span { padding:3px 12px; border:1px dashed var(--dim); border-radius:99px; font-size:14px; font-weight:500; color:var(--dim); text-decoration:line-through; }
+#genes input:checked + span { border:1px solid var(--accent); background:var(--ring); color:var(--fg); text-decoration:none; }
+#genes input:focus-visible + span { outline:2px solid var(--accent); outline-offset:2px; }
+.qa { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:18px; box-shadow:0 1px 2px #0000000a; }
+.qa .ask { color:var(--dim); font-size:15px; }
+.qa .said { margin:6px 0 14px; font-size:19px; line-height:1.45; }
+.qa .said:last-child { margin-bottom:0; }
+.qa .alert { margin:8px 0 2px; padding:10px 14px; border-radius:8px; background:var(--warnbg); color:var(--warn); font-size:15px; }
+.qa .alert button { display:block; margin-top:8px; text-align:left; font-weight:600; }
+.proof { border-top:1px solid var(--line); padding-top:12px; }
+.proof summary { cursor:pointer; font-size:13px; font-weight:600; color:var(--dim); }
+.proof .found { margin-top:10px; }
+.proof .rule { margin-top:12px; padding:12px 14px; background:var(--panel); border-radius:10px; }
+.proof blockquote { margin:8px 0 0; padding-left:12px; border-left:3px solid var(--accent); }
+.tag { display:inline-block; padding:1px 9px; border-radius:99px; font-size:13px; font-weight:600; background:var(--card); border:1px solid var(--line); color:var(--dim); }
+.tag.good { background:var(--okbg); border-color:transparent; color:var(--ok); }
+.tag.poor { background:var(--badbg); border-color:transparent; color:var(--bad); }
+.tag.mild { background:var(--warnbg); border-color:transparent; color:var(--warn); }
+.tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+progress { width:220px; accent-color:var(--accent); }
+@media (max-width:560px) { main { padding-top:20px; } .side { width:100%; } .tabs { flex:1; } .tabs button { flex:1; padding:6px 8px; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1><svg class="logo" viewBox="0 0 596 128" role="img" aria-label="ELURS: from sentences to answers you can check"><linearGradient id="elurs-name" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="#d6eeff"/><stop offset="1" stop-color="#6cbcff"/></linearGradient><defs><linearGradient id="elurs-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".3" stop-color="#f6c445"/><stop offset=".55" stop-color="#b9770e"/><stop offset=".75" stop-color="#ffe08a"/><stop offset="1" stop-color="#a86408"/></linearGradient><radialGradient id="elurs-gem" cx=".35" cy=".25" r=".95"><stop offset="0" stop-color="#f0c8ff"/><stop offset=".35" stop-color="#b14ee8"/><stop offset="1" stop-color="#4a0a86"/></radialGradient><radialGradient id="elurs-deep" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#24407a"/><stop offset="1" stop-color="#070d24"/></radialGradient><linearGradient id="elurs-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path fill-rule="evenodd" d="M54.63 14.89L56.23 2.49L71.77 2.49L73.37 14.89L85.29 18.76L93.87 9.67L106.44 18.80L100.45 29.77L107.82 39.91L120.10 37.60L124.90 52.38L113.61 57.73L113.61 70.27L124.90 75.62L120.10 90.40L107.82 88.09L100.45 98.23L106.44 109.20L93.87 118.33L85.29 109.24L73.37 113.11L71.77 125.51L56.23 125.51L54.63 113.11L42.71 109.24L34.13 118.33L21.56 109.20L27.55 98.23L20.18 88.09L7.90 90.40L3.10 75.62L14.39 70.27L14.39 57.73L3.10 52.38L7.90 37.60L20.18 39.91L27.55 29.77L21.56 18.80L34.13 9.67L42.71 18.76ZM26 64a38 38 0 1 0 76 0a38 38 0 1 0 -76 0Z" fill="url(#elurs-gold)" stroke="#8a5206" stroke-width="1"/><circle cx="64" cy="64" r="39" fill="url(#elurs-deep)"/><circle cx="64" cy="64" r="44" fill="none" stroke="#fff6d6" stroke-opacity=".7" stroke-width="1.4"/><path d="M31 54H50M31 74H50M84 64H97" stroke="#58b8ff" stroke-width="6" stroke-linecap="round"/><path d="M48 42H62A22 22 0 0 1 62 86H48Z" fill="url(#elurs-gem)" stroke="#e7b8ff" stroke-width="2.4" stroke-linejoin="round"/><path d="M52 46H62A18 18 0 0 1 79 58C70 62 60 62 52 60Z" fill="url(#elurs-gloss)"/><path d="M98 13L99.69 24.31L111 26L99.69 27.69L98 39L96.31 27.69L85 26L96.31 24.31Z" fill="#fff"/><path d="M83 41L83.65 45.35L88 46L83.65 46.65L83 51L82.35 46.65L78 46L82.35 45.35Z" fill="#fff"/><path class="logo-name" d="M150.5 72H190.9V60.8H164.3V48.1H188.8V37.1H164.3V25H190.9V13.8H150.5ZM204.3 72H242.4V60.8H218.1V13.8H204.3ZM279.1 72.7C293.7 72.7 303.7 64.3 303.7 51.3V13.8H289.9V50.2C289.9 56.3 285.5 60.7 279.1 60.7C272.7 60.7 268.3 56.3 268.3 50.2V13.8H254.6V51.3C254.6 64.3 264.4 72.7 279.1 72.7ZM317.7 72H331.5V52H339L349.7 72H364.8L352.6 49.8C359.1 46.9 362.8 41.2 362.8 33.1C362.8 21.3 354.7 13.8 341.5 13.8H317.7ZM331.5 41.1V25H338.6C345.1 25 348.5 27.7 348.5 33.1C348.5 38.6 345.1 41.1 338.7 41.1ZM398.1 72.8C412.6 72.8 421.2 66.2 421.2 55.1C421.2 45.8 414.6 40.2 403.4 37.7L398.3 36.6C393.1 35.4 389.8 33.7 389.8 30.1C389.8 26.8 392.6 24.5 398.1 24.5C403.7 24.5 406.7 26.9 407.1 31.1H420.4C420.2 20.4 411.6 13 398.1 13C384.9 13 375.5 20.2 375.5 31C375.5 39.8 381.6 44.8 391.6 47.1L397.8 48.6C404.2 50 407.2 51.8 407.2 55.1C407.2 58.8 403.7 61.3 398 61.3C391.7 61.3 387.5 58.4 387.2 52.8H374C374.2 66.2 383.6 72.8 398.1 72.8Z"/><path class="logo-line" d="M149.5 108H152.3V101.9H158.6V99.6H152.3V95H159.3V92.7H149.5ZM162 108H164.6V101.3C164.6 99.8 165.7 98.8 167.2 98.8C167.7 98.8 168.2 98.8 168.5 98.9V96.5C168.2 96.4 167.8 96.4 167.5 96.4C166.2 96.4 165.1 97.1 164.7 98.5H164.5V96.5H162ZM175.5 108.2C178.8 108.2 181 105.9 181 102.3C181 98.8 178.8 96.4 175.5 96.4C172.1 96.4 170 98.8 170 102.3C170 105.9 172.1 108.2 175.5 108.2ZM175.5 106.1C173.6 106.1 172.7 104.4 172.7 102.3C172.7 100.2 173.6 98.6 175.5 98.6C177.3 98.6 178.2 100.2 178.2 102.3C178.2 104.4 177.3 106.1 175.5 106.1ZM183.5 108H186.1V101C186.1 99.4 187.1 98.6 188.3 98.6C189.4 98.6 190.2 99.4 190.2 100.6V108H192.8V100.8C192.8 99.5 193.6 98.6 194.9 98.6C196 98.6 196.9 99.3 196.9 100.7V108H199.6V100.3C199.6 97.7 198 96.4 195.9 96.4C194.3 96.4 192.9 97.2 192.3 98.8C191.8 97.2 190.8 96.4 189.3 96.4C188 96.4 186.7 97.1 186.1 98.7L186 96.5H183.5ZM212.4 108.2C215.3 108.2 217.3 106.7 217.3 104.6C217.3 103 216.3 101.9 214.1 101.5L212.2 101.1C211 100.8 210.6 100.4 210.6 99.7C210.6 98.9 211.4 98.4 212.5 98.4C213.8 98.4 214.4 99 214.7 99.8L217.1 99.3C216.6 97.6 215.1 96.4 212.5 96.4C209.8 96.4 207.9 97.8 207.9 99.9C207.9 101.6 208.9 102.6 211.1 103.1L213.1 103.5C214.1 103.7 214.6 104.2 214.6 104.8C214.6 105.6 213.8 106.2 212.5 106.2C211.2 106.2 210.4 105.7 210.1 104.5L207.6 105C208 107.1 209.8 108.2 212.4 108.2ZM224.9 108.2C227.4 108.2 229.2 107 229.8 105.2L227.3 104.7C227 105.6 226.1 106.1 224.9 106.1C223.2 106.1 222 105.1 222 103H229.9V102.2C229.9 98.2 227.5 96.4 224.7 96.4C221.4 96.4 219.3 98.8 219.3 102.3C219.3 105.9 221.4 108.2 224.9 108.2ZM222 101.2C222.1 99.7 223.1 98.5 224.7 98.5C226.3 98.5 227.2 99.6 227.4 101.2ZM235.1 101.3C235.1 99.6 236.1 98.7 237.6 98.7C238.9 98.7 239.8 99.6 239.8 101.1V108H242.5V100.7C242.5 98 240.9 96.4 238.5 96.4C236.9 96.4 235.7 97.2 235 98.8L235 96.5H232.4V108H235.1ZM250.8 96.5H248.6V93.8H245.9V96.5H244.3V98.6H245.9V105C245.9 107 247.1 108.2 249.3 108.2C249.9 108.2 250.5 108.1 251.1 107.9L250.7 105.8C250.4 105.9 250 106 249.7 106C248.9 106 248.6 105.6 248.6 104.8V98.6H250.8ZM258.2 108.2C260.7 108.2 262.5 107 263.1 105.2L260.6 104.7C260.2 105.6 259.4 106.1 258.2 106.1C256.5 106.1 255.3 105.1 255.3 103H263.2V102.2C263.2 98.2 260.8 96.4 258 96.4C254.7 96.4 252.6 98.8 252.6 102.3C252.6 105.9 254.7 108.2 258.2 108.2ZM255.3 101.2C255.4 99.7 256.4 98.5 258 98.5C259.6 98.5 260.5 99.6 260.6 101.2ZM268.4 101.3C268.4 99.6 269.4 98.7 270.8 98.7C272.2 98.7 273.1 99.6 273.1 101.1V108H275.7V100.7C275.7 98 274.2 96.4 271.8 96.4C270.1 96.4 268.9 97.2 268.3 98.8L268.2 96.5H265.7V108H268.4ZM283.7 108.2C286.3 108.2 288.2 106.8 288.7 104.6L286.2 104C285.9 105.3 285.1 106.1 283.8 106.1C281.9 106.1 281 104.4 281 102.3C281 100.2 281.9 98.6 283.8 98.6C285 98.6 285.9 99.3 286.2 100.5L288.7 100C288.2 97.8 286.3 96.4 283.7 96.4C280.4 96.4 278.3 98.8 278.3 102.3C278.3 105.9 280.4 108.2 283.7 108.2ZM296.3 108.2C298.8 108.2 300.6 107 301.2 105.2L298.7 104.7C298.3 105.6 297.5 106.1 296.3 106.1C294.6 106.1 293.4 105.1 293.3 103H301.3V102.2C301.3 98.2 298.9 96.4 296.1 96.4C292.8 96.4 290.7 98.8 290.7 102.3C290.7 105.9 292.8 108.2 296.3 108.2ZM293.4 101.2C293.5 99.7 294.5 98.5 296.1 98.5C297.7 98.5 298.6 99.6 298.7 101.2ZM308.2 108.2C311 108.2 313.1 106.7 313.1 104.6C313.1 103 312 101.9 309.9 101.5L307.9 101.1C306.7 100.8 306.3 100.4 306.3 99.7C306.3 98.9 307.1 98.4 308.3 98.4C309.5 98.4 310.2 99 310.4 99.8L312.8 99.3C312.3 97.6 310.8 96.4 308.2 96.4C305.5 96.4 303.6 97.8 303.6 99.9C303.6 101.6 304.7 102.6 306.8 103.1L308.8 103.5C309.8 103.7 310.3 104.2 310.3 104.8C310.3 105.6 309.5 106.2 308.2 106.2C306.9 106.2 306.1 105.7 305.8 104.5L303.3 105C303.7 107.1 305.5 108.2 308.2 108.2ZM326.3 96.5H324.1V93.8H321.5V96.5H319.8V98.6H321.5V105C321.5 107 322.7 108.2 324.9 108.2C325.4 108.2 326.1 108.1 326.7 107.9L326.2 105.8C326 105.9 325.5 106 325.3 106C324.5 106 324.1 105.6 324.1 104.8V98.6H326.3ZM333.6 108.2C337 108.2 339.1 105.9 339.1 102.3C339.1 98.8 337 96.4 333.6 96.4C330.3 96.4 328.2 98.8 328.2 102.3C328.2 105.9 330.3 108.2 333.6 108.2ZM333.6 106.1C331.8 106.1 330.9 104.4 330.9 102.3C330.9 100.2 331.8 98.6 333.6 98.6C335.5 98.6 336.4 100.2 336.4 102.3C336.4 104.4 335.5 106.1 333.6 106.1ZM350.3 108.2C352.1 108.2 353.2 107.4 353.7 106.4H353.8V108H356.4V100.3C356.4 97.3 353.8 96.4 351.7 96.4C349.4 96.4 347.5 97.4 346.8 99.4L349.3 99.9C349.6 99.1 350.4 98.4 351.7 98.4C353 98.4 353.7 99.1 353.7 100.2V100.3C353.7 101.1 352.9 101.1 350.9 101.3C348.6 101.5 346.5 102.2 346.5 104.8C346.5 107 348.1 108.2 350.3 108.2ZM351 106.3C349.9 106.3 349.1 105.7 349.1 104.7C349.1 103.7 350 103.3 351.2 103.1C351.9 103 353.4 102.8 353.7 102.5V103.9C353.7 105.2 352.7 106.3 351 106.3ZM362.1 101.3C362.1 99.6 363.1 98.7 364.5 98.7C365.9 98.7 366.7 99.6 366.7 101.1V108H369.4V100.7C369.4 98 367.8 96.4 365.5 96.4C363.8 96.4 362.6 97.2 361.9 98.8L361.9 96.5H359.4V108H362.1ZM376.8 108.2C379.7 108.2 381.7 106.7 381.7 104.6C381.7 103 380.7 101.9 378.5 101.5L376.5 101.1C375.4 100.8 374.9 100.4 374.9 99.7C374.9 98.9 375.8 98.4 376.9 98.4C378.1 98.4 378.8 99 379.1 99.8L381.4 99.3C381 97.6 379.5 96.4 376.9 96.4C374.1 96.4 372.2 97.8 372.2 99.9C372.2 101.6 373.3 102.6 375.5 103.1L377.4 103.5C378.5 103.7 379 104.2 379 104.8C379 105.6 378.1 106.2 376.8 106.2C375.5 106.2 374.7 105.7 374.4 104.5L371.9 105C372.3 107.1 374.1 108.2 376.8 108.2ZM386.6 108H389.3L390.7 103.3C391 102.2 391.3 100.9 391.6 99.6C391.9 100.9 392.2 102.2 392.5 103.3L393.8 108H396.5L399.9 96.5H397.1L396 101C395.7 102.3 395.3 103.8 395 105.5C394.7 103.8 394.3 102.3 394 101L392.9 96.5H390.3L389.2 101C388.8 102.3 388.5 103.8 388.1 105.5C387.8 103.7 387.4 102.3 387.1 101L386 96.5H383.2ZM407.1 108.2C409.6 108.2 411.4 107 412 105.2L409.5 104.7C409.1 105.6 408.3 106.1 407.1 106.1C405.4 106.1 404.2 105.1 404.2 103H412.1V102.2C412.1 98.2 409.7 96.4 406.9 96.4C403.6 96.4 401.5 98.8 401.5 102.3C401.5 105.9 403.6 108.2 407.1 108.2ZM404.2 101.2C404.3 99.7 405.3 98.5 406.9 98.5C408.5 98.5 409.4 99.6 409.5 101.2ZM414.6 108H417.3V101.3C417.3 99.8 418.4 98.8 419.9 98.8C420.3 98.8 420.9 98.8 421.1 98.9V96.5C420.9 96.4 420.5 96.4 420.2 96.4C418.8 96.4 417.7 97.1 417.3 98.5H417.2V96.5H414.6ZM427.5 108.2C430.4 108.2 432.4 106.7 432.4 104.6C432.4 103 431.4 101.9 429.2 101.5L427.3 101.1C426.1 100.8 425.6 100.4 425.6 99.7C425.6 98.9 426.5 98.4 427.6 98.4C428.8 98.4 429.5 99 429.8 99.8L432.1 99.3C431.7 97.6 430.2 96.4 427.6 96.4C424.8 96.4 423 97.8 423 99.9C423 101.6 424 102.6 426.2 103.1L428.1 103.5C429.2 103.7 429.7 104.2 429.7 104.8C429.7 105.6 428.9 106.2 427.5 106.2C426.2 106.2 425.4 105.7 425.1 104.5L422.6 105C423 107.1 424.9 108.2 427.5 108.2ZM440.3 112.1C440.6 112.2 441.3 112.4 442.1 112.4C444.1 112.4 445.3 111.3 446 109.5L450.9 96.5H448.1L445.9 102.8C445.6 103.8 445.3 104.7 445.1 105.8C444.9 104.7 444.6 103.8 444.3 102.8L442.2 96.5H439.4L443.7 108L443.5 108.8C443.3 110.1 442.4 110.4 441.2 110.1L440.9 110ZM457.9 108.2C461.3 108.2 463.4 105.9 463.4 102.3C463.4 98.8 461.3 96.4 457.9 96.4C454.6 96.4 452.4 98.8 452.4 102.3C452.4 105.9 454.6 108.2 457.9 108.2ZM457.9 106.1C456.1 106.1 455.2 104.4 455.2 102.3C455.2 100.2 456.1 98.6 457.9 98.6C459.8 98.6 460.7 100.2 460.7 102.3C460.7 104.4 459.8 106.1 457.9 106.1ZM469.9 108.1C471.5 108.1 472.7 107.3 473.4 105.7L473.4 108H476V96.5H473.3V103.3C473.3 104.9 472.3 105.9 470.8 105.9C469.4 105.9 468.6 105 468.6 103.4V96.5H465.9V103.8C465.9 106.6 467.5 108.1 469.9 108.1ZM489.4 108.2C492 108.2 493.9 106.8 494.4 104.6L491.9 104C491.7 105.3 490.8 106.1 489.5 106.1C487.6 106.1 486.7 104.4 486.7 102.3C486.7 100.2 487.6 98.6 489.5 98.6C490.8 98.6 491.6 99.3 491.9 100.5L494.4 100C493.9 97.8 492 96.4 489.4 96.4C486.1 96.4 484 98.8 484 102.3C484 105.9 486.1 108.2 489.4 108.2ZM500.1 108.2C501.9 108.2 503 107.4 503.5 106.4H503.6V108H506.1V100.3C506.1 97.3 503.6 96.4 501.5 96.4C499.2 96.4 497.3 97.4 496.6 99.4L499.1 99.9C499.3 99.1 500.1 98.4 501.5 98.4C502.8 98.4 503.5 99.1 503.5 100.2V100.3C503.5 101.1 502.6 101.1 500.6 101.3C498.4 101.5 496.3 102.2 496.3 104.8C496.3 107 497.9 108.2 500.1 108.2ZM500.8 106.3C499.7 106.3 498.9 105.7 498.9 104.7C498.9 103.7 499.8 103.3 501 103.1C501.6 103 503.1 102.8 503.5 102.5V103.9C503.5 105.2 502.4 106.3 500.8 106.3ZM511.8 101.3C511.8 99.6 512.9 98.7 514.3 98.7C515.7 98.7 516.5 99.6 516.5 101.1V108H519.2V100.7C519.2 98 517.6 96.4 515.3 96.4C513.6 96.4 512.4 97.2 511.7 98.8L511.7 96.5H509.2V108H511.8ZM532.7 108.2C535.3 108.2 537.2 106.8 537.7 104.6L535.2 104C534.9 105.3 534 106.1 532.7 106.1C530.8 106.1 529.9 104.4 529.9 102.3C529.9 100.2 530.8 98.6 532.7 98.6C534 98.6 534.8 99.3 535.1 100.5L537.6 100C537.1 97.8 535.2 96.4 532.7 96.4C529.3 96.4 527.2 98.8 527.2 102.3C527.2 105.9 529.3 108.2 532.7 108.2ZM542.8 101.3C542.8 99.6 543.8 98.7 545.3 98.7C546.6 98.7 547.5 99.6 547.5 101.1V108H550.2V100.7C550.2 98 548.6 96.4 546.2 96.4C544.6 96.4 543.4 97.2 542.8 98.7V92.7H540.1V108H542.8ZM558.3 108.2C560.8 108.2 562.6 107 563.2 105.2L560.7 104.7C560.3 105.6 559.5 106.1 558.3 106.1C556.6 106.1 555.4 105.1 555.3 103H563.3V102.2C563.3 98.2 560.9 96.4 558.1 96.4C554.8 96.4 552.7 98.8 552.7 102.3C552.7 105.9 554.8 108.2 558.3 108.2ZM555.4 101.2C555.5 99.7 556.5 98.5 558.1 98.5C559.7 98.5 560.6 99.6 560.7 101.2ZM570.8 108.2C573.4 108.2 575.3 106.8 575.8 104.6L573.3 104C573 105.3 572.1 106.1 570.8 106.1C569 106.1 568 104.4 568 102.3C568 100.2 569 98.6 570.8 98.6C572.1 98.6 572.9 99.3 573.2 100.5L575.7 100C575.2 97.8 573.3 96.4 570.8 96.4C567.4 96.4 565.3 98.8 565.3 102.3C565.3 105.9 567.4 108.2 570.8 108.2ZM578.2 108H580.9V104.1L581.9 103.1L585.4 108H588.6L583.9 101.5L588.4 96.5H585.2L581.1 101.2H580.9V92.7H578.2Z"/></svg></h1>
+<div class="side">
+<div class="tabs" role="tablist">
+  <button role="tab" id="t-one" aria-controls="one" aria-selected="true">One rule</button>
+  <button role="tab" id="t-bulk" aria-controls="bulk" aria-selected="false">Bulk</button>
+  <button role="tab" id="t-session" aria-controls="session" aria-selected="false">Engine session</button>
+  <button role="tab" id="t-chat" aria-controls="chat" aria-selected="false">Chat</button>
+</div>
+<button id="theme" type="button"></button>
+</div>
+</header>
+
+<div class="row" id="moderow">
+  <label for="mode" style="margin:0">Read as</label>
+  <select id="mode">
+    <option value="plain">Plain rule</option>
+    <option value="literature">Literature sentence about genes</option>
+  </select>
+  <span class="dim" id="modehint"></span>
+</div>
+
+<section id="one" role="tabpanel" aria-labelledby="t-one">
+  <label for="onetext">Rule text (a sentence or a passage)</label>
+  <textarea id="onetext" rows="3"></textarea>
+  <div class="row"><button class="main" id="oneread">Read rule</button></div>
+  <div id="oneout" aria-live="polite"></div>
+</section>
+
+<section id="bulk" role="tabpanel" aria-labelledby="t-bulk" hidden>
+  <label for="bulktext">Rule texts, one per line</label>
+  <textarea id="bulktext" rows="8"></textarea>
+  <p class="dim">Empty lines and lines starting with # are skipped.</p>
+  <div class="row">
+    <button id="pick">Choose a .txt or .csv file</button>
+    <input type="file" id="file" accept=".txt,.csv,.tsv,.rules,text/plain,text/csv" hidden>
+    <span id="fileinfo" class="dim"></span>
+    <span id="colwrap" hidden><label for="col" style="display:inline">Column with the rule text</label> <select id="col"></select></span>
+    <button id="unfile" hidden>Remove file</button>
+  </div>
+  <div class="row">
+    <button class="main" id="bulkread">Read all</button>
+    <button id="stop" hidden>Stop</button>
+    <progress id="bar" hidden></progress>
+    <span id="status" role="status"></span>
+  </div>
+  <div id="results" hidden>
+    <div class="row">
+      <button id="csv">Download results (.csv)</button>
+      <button id="rules">Download rules (.rules)</button>
+      <button id="tosession">Add rules to engine session</button>
+      <select id="filter" aria-label="Show">
+        <option value="all">Show all</option>
+        <option value="read">Only texts with rules</option>
+        <option value="not">Only texts without rules</option>
+        <option value="left">Only texts with a rule left out</option>
+      </select>
+    </div>
+    <div class="scroll"><table><thead><tr><th>No.</th><th>Rule text</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="row"><button id="more" hidden></button></div>
+  </div>
+</section>
+
+<section id="session" role="tabpanel" aria-labelledby="t-session" hidden>
+  <p class="dim">Takes the same commands as the command line. File names are relative to the folder the engine was started in. The session lasts until you stop the engine. If you know a gene's 2 to 10 regulators: <code>learn rules for BAX from data.csv using TP53, not BCL2</code>. With 5 or more, the rules are often not exact.</p>
+  <div id="log" aria-live="polite" tabindex="0"></div>
+  <form class="row" id="cmdform" style="flex-wrap:nowrap">
+    <input type="text" id="cmd" aria-label="Command" autocomplete="off" placeholder="fact: IL6 is high">
+    <button class="main">Send</button>
+  </form>
+  <div class="row"><button data-cmd="show rules">Show rules</button><button data-cmd="show facts">Show facts</button><button data-cmd="show conclusions">Show conclusions</button><button data-cmd="help">Help</button></div>
+</section>
+
+<section id="chat" role="tabpanel" aria-labelledby="t-chat" hidden>
+  <form class="asker" id="chatform">
+    <input type="text" id="question" aria-label="Question" autocomplete="off" maxlength="2000" placeholder="What happens to ERK if BRAF is lost?">
+    <button class="main" id="asknow">Ask</button>
+  </form>
+  <div class="row" id="modelrow" hidden><label class="dim" for="model">Model:</label><select id="model"></select><span class="dim" id="modelhint"></span></div>
+  <div id="genebox" hidden><span class="dim">Genes that are on:</span><div id="genes"></div></div>
+  <p class="dim" id="chatinfo"></p>
+  <details class="dim" id="chatleft" hidden></details>
+  <div id="answers" aria-live="polite"></div>
+  <p class="dim" id="modelabout" style="margin-top:20px">The engine works out each answer. The model only turns your question into a command and words the result.</p>
+</section>
+</main>
+
+<script>
+// Light or dark: follows the computer until the button is used, then the choice is kept in this browser.
+{
+  const root = document.documentElement, button = document.getElementById("theme"), system = matchMedia("(prefers-color-scheme: dark)");
+  let kept = null;
+  try { kept = localStorage.getItem("elurs-theme"); } catch (e) {}
+  const show = () => {
+    const dark = kept ? kept === "dark" : system.matches;
+    root.dataset.theme = dark ? "dark" : "light";
+    button.textContent = dark ? "Light mode" : "Dark mode";
+  };
+  button.onclick = () => {
+    kept = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("elurs-theme", kept); } catch (e) {}
+    show();
+  };
+  system.addEventListener("change", show);
+  show();
+}
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+// '~A & B -> C' -> NOT A AND B -> C, in color; the words say the same as the colors
+function ruleView(rule) {
+  const c = el("code");
+  for (const w of rule.replace(/~/g, "NOT ").replace(/&/g, "AND").split(/(\s+)/))
+    c.append(/^(NOT|AND|OR)$/.test(w) ? el("span", w === "NOT" ? "not" : "and", w) : w === "->" ? "\u2192" : /\S/.test(w) ? el("span", "gene", w) : w);
+  return c;
+}
+// ON and OFF in a line of the engine as small tags
+function lineView(text) {
+  const d = el("div", "found");
+  for (const w of text.split(/\b(ON|OFF)\b/)) d.append(w === "ON" ? el("span", "tag good", w) : w === "OFF" ? el("span", "tag poor", w) : w);
+  return d;
+}
+const HINTS = {
+  plain: ["Such as: Fever or high CRP leads to inflammation. Engine syntax (a & ~b -> c) also works.", "If IL6 is high and CRP is high then phase is acute"],
+  literature: ["Finds genes and how they act on each other.", "Loss of PTEN results in constitutive activation of AKT."],
+};
+
+// ---- tabs and mode
+const SESSION = false;      // true shows the "Engine session" tab and the buttons that send rules to it
+$("t-session").hidden = $("tosession").hidden = !SESSION;
+const TABS = ["one", "bulk", "session", "chat"];
+function show(name) {
+  for (const t of TABS) { $(t).hidden = t !== name; $("t-" + t).setAttribute("aria-selected", t === name); }
+  $("moderow").hidden = name === "session" || name === "chat";
+}
+TABS.forEach(t => $("t-" + t).onclick = () => show(t));
+function setMode() {
+  const [hint, example] = HINTS[$("mode").value];
+  $("modehint").textContent = hint;
+  $("onetext").placeholder = $("bulktext").placeholder = example;
+}
+$("mode").onchange = setMode; setMode();
+
+// ---- server
+async function post(path, body, signal) {
+  let r;
+  try { r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal }); }
+  catch (e) { if (e.name === "AbortError") throw e; throw new Error("The engine is not answering. Check that it is still running in the terminal."); }
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || "The engine returned an error.");
+  return r;
+}
+async function readTexts(texts, onRow, signal) {
+  const reader = (await post("/api/read", { texts, mode: $("mode").value }, signal)).body.pipeThrough(new TextDecoderStream()).getReader();
+  let buf = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    const parts = (buf + value).split("\n");
+    buf = parts.pop();
+    for (const p of parts) onRow(JSON.parse(p));
+  }
+}
+
+// ---- one result
+function resultInto(box, row) {
+  for (const r of row.rules) {
+    const d = el("div", "rule");
+    d.append(ruleView(r.rule), el("div", "dim", r.words));
+    if (r.status === "duplicate") d.append(el("div", "warn", "Duplicate of an earlier rule"));
+    if (r.status === "left out") d.append(el("div", "warn", "Left out of the rule set: " + r.note));
+    box.append(d);
+  }
+  if (row.status !== "read") box.append(el("div", row.status === "error" ? "bad" : "warn", (row.status === "error" ? "Error: " : "No rule: ") + row.message));
+  else if (row.skipped?.length) {
+    const d = el("details", "dim"), n = row.skipped.length;
+    d.append(el("summary", "", `${n} sentence${n > 1 ? "s" : ""} gave no rule`), ...row.skipped.map(k => el("p", "dim", `${k.text}: ${k.reason}`)));
+    box.append(d);
+  } else if (row.notes.length) box.append(el("div", "dim", row.notes.join("; ")));
+}
+
+$("oneread").onclick = async () => {
+  const text = $("onetext").value.trim(), out = $("oneout");
+  if (!text) { $("onetext").focus(); return; }
+  $("oneread").disabled = true;
+  try {
+    let row;
+    await readTexts([text], r => row = r);
+    out.replaceChildren();
+    resultInto(out, row);
+    const keep = row.rules.filter(r => r.status === "new").map(r => ({ rule: r.rule, text: row.text }));
+    if (SESSION && keep.length) {
+      const bar = el("div", "row"), b = el("button", "", keep.length > 1 ? "Add rules to engine session" : "Add rule to engine session");
+      b.onclick = () => toSession(keep, b);
+      bar.append(b); out.append(bar);
+    }
+  } catch (e) { out.replaceChildren(el("p", "bad", e.message)); }
+  $("oneread").disabled = false;
+};
+$("onetext").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("oneread").click(); } };
+
+// ---- file input
+let table = null;   // {name, header, rows} for a delimited file
+function parseDelimited(text, sep) {
+  const rows = []; let row = [], cell = "", quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) { if (c !== '"') cell += c; else if (text[i + 1] === '"') { cell += c; i++; } else quoted = false; }
+    else if (c === '"' && cell === "") quoted = true;
+    else if (c === sep) { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim()));
+}
+function clearFile() { table = null; $("file").value = ""; $("fileinfo").textContent = ""; $("colwrap").hidden = $("unfile").hidden = true; $("bulktext").disabled = false; }
+$("pick").onclick = () => $("file").click();
+$("unfile").onclick = clearFile;
+$("file").onchange = async () => {
+  const f = $("file").files[0];
+  if (!f) return;
+  const text = (await f.text()).replace(/^\uFEFF/, "");
+  clearFile();
+  if (!/\.(csv|tsv)$/i.test(f.name)) { $("bulktext").value = text; $("fileinfo").textContent = f.name + " loaded into the box above"; return; }
+  const [header, ...rows] = parseDelimited(text, /\.tsv$/i.test(f.name) ? "\t" : ",");
+  if (!rows.length) { $("fileinfo").textContent = f.name + " needs a header row and at least one more row"; return; }
+  table = { name: f.name, rows };
+  $("col").replaceChildren(...header.map((h, i) => { const o = el("option", "", h || "Column " + (i + 1)); o.value = i; return o; }));
+  const guess = header.findIndex(h => /sentence|text|rule|passage|evidence/i.test(h));
+  $("col").value = Math.max(guess, 0);
+  $("fileinfo").textContent = `${f.name}, ${rows.length} rows`;
+  $("colwrap").hidden = $("unfile").hidden = false;
+  $("bulktext").disabled = true;
+};
+// texts to read, each with its line or row number in the input
+function inputs() {
+  const all = table ? table.rows.map(r => r[$("col").value] || "") : $("bulktext").value.split(/\r\n|\r|\n/);
+  return all.map((t, i) => ({ n: i + 1, text: t.trim() })).filter(x => x.text && !x.text.startsWith("#"));
+}
+
+// ---- bulk run
+const PAGE = 200;
+let results = [], shown = 0, pos = 0, running = null;
+const FILTERS = { all: () => true, read: r => r.status === "read", not: r => r.status !== "read", left: r => r.rules.some(x => x.status === "left out") };
+function draw(reset) {        // rows appear up to `shown`; the rest wait behind a button
+  if (reset) { $("rows").replaceChildren(); pos = 0; shown = PAGE; }
+  const keep = FILTERS[$("filter").value];
+  while (pos < results.length && $("rows").childElementCount < shown) {
+    const r = results[pos++];
+    if (!keep(r)) continue;
+    const tr = el("tr"), a = el("td"), b = el("td");
+    a.append(el("div", "text", r.text)); resultInto(b, r);
+    tr.append(el("td", "", r.n), a, b); $("rows").append(tr);
+  }
+  const left = results.slice(pos).filter(keep).length;
+  $("more").hidden = !left;
+  $("more").textContent = `Show more (${left} left)`;
+}
+$("more").onclick = () => { shown += PAGE; draw(); };
+$("filter").onchange = () => draw(true);
+// duplicates go along: they add a second sentence to the sources of their rule
+const newRules = () => results.flatMap(r => r.rules.filter(x => x.status !== "left out").map(x => ({ rule: x.rule, text: r.text })));
+function summary(prefix) {
+  const c = s => results.flatMap(r => r.rules).filter(x => x.status === s).length;
+  const read = results.filter(FILTERS.read).length, plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+  const extra = [[c("duplicate"), "duplicate"], [c("left out"), "left out"]].filter(x => x[0]).map(x => x.join(" "));
+  return `${prefix}: ${read} of ${plural(results.length, "text")} gave rules. ${plural(c("new"), "rule")} in the set${extra.length ? ", " + extra.join(", ") : ""}.`;
+}
+$("bulkread").onclick = async () => {
+  const list = inputs();
+  if (!list.length) { $("status").textContent = "There are no rule texts to read."; return; }
+  results = []; running = new AbortController();
+  $("bulkread").disabled = true; $("stop").hidden = $("bar").hidden = false; $("results").hidden = true;
+  $("bar").max = list.length; $("bar").value = 0;
+  let queued = false, end = "Done", failed = "";
+  draw(true);
+  const tick = () => { queued = false; if (!running) return; $("bar").value = results.length; $("status").textContent = `${results.length} of ${list.length} read`; $("results").hidden = false; draw(); };
+  try {
+    await readTexts(list.map(x => x.text), r => { r.n = list[r.n - 1].n; results.push(r); if (!queued) { queued = true; setTimeout(tick, 50); } }, running.signal);
+    if (results.length < list.length) throw new Error("The engine stopped before the end.");
+  } catch (e) { end = `Stopped after ${results.length} of ${list.length}`; if (e.name !== "AbortError") failed = " " + e.message; }
+  running = null;
+  draw(true);
+  $("status").textContent = summary(end) + failed;
+  $("bulkread").disabled = false; $("stop").hidden = $("bar").hidden = true; $("results").hidden = !results.length;
+  $("rules").disabled = $("tosession").disabled = !newRules().length;
+};
+$("stop").onclick = () => running && running.abort();
+
+// ---- export
+function download(name, text, type) {
+  const a = el("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+function csvText() {
+  const q = v => { v = String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };   // a leading = + - @ would run as a formula in Excel
+  const pick = (r, s) => r.rules.filter(x => x.status === s);
+  const lines = [["no", "rule_text", "read_as", "status", "rules", "in_words", "duplicates", "left_out", "message"]];
+  for (const r of results) lines.push([r.n, r.text, r.mode, r.status, pick(r, "new").map(x => x.rule).join(" ; "), pick(r, "new").map(x => x.words).join(" ; "),
+    pick(r, "duplicate").map(x => x.rule).join(" ; "), pick(r, "left out").map(x => `${x.rule} (${x.note})`).join(" ; "), r.message || [...r.notes, ...(r.skipped || []).map(k => `no rule from: ${k.text} (${k.reason})`)].join("; ")]);
+  return "\uFEFF" + lines.map(l => l.map(q).join(",")).join("\r\n") + "\r\n";
+}
+function rulesText() {
+  const out = ["# Rules read by ELURS. Load with: load <this file>"];
+  for (const r of results) for (const x of r.rules) if (x.status !== "duplicate") {
+    out.push(`# ${r.n}: ${r.text.replace(/\s+/g, " ")}`, x.status === "new" ? x.rule : `# left out: ${x.rule} (${x.note})`);
+  }
+  return out.join("\n") + "\n";
+}
+$("csv").onclick = () => download("rule_results.csv", csvText(), "text/csv");
+$("rules").onclick = () => download("bulk.rules", rulesText(), "text/plain");
+$("tosession").onclick = () => toSession(newRules(), $("tosession"));
+
+// ---- engine session
+function say(cmd, answer, cls) { if (cmd) $("log").append(el("b", "", "> " + cmd)); $("log").append(el("div", cls || "", answer)); $("log").scrollTop = $("log").scrollHeight; }
+async function send(cmds, sentences) { return (await (await post("/api/session", { texts: cmds, sentences })).json()).answers; }
+async function toSession(rules, button) {
+  button.disabled = true;
+  show("session");
+  try {
+    const answers = await send(rules.map(r => r.rule), rules.map(r => r.text));
+    const added = answers.filter(a => a.startsWith("Rule ")).length, known = answers.filter(a => a.startsWith("Already known")).length;
+    const bad = answers.filter(a => !a.startsWith("Rule ") && !a.startsWith("Already known"));
+    say(null, `${added} rule${added === 1 ? "" : "s"} added with their sentences.` + (known ? ` ${known} already known; their sentences were kept.` : "") + (bad.length ? "\n" + bad.join("\n") : ""));
+  } catch (e) { say(null, e.message, "bad"); }
+  button.disabled = false;
+}
+const past = []; let at = 0;
+async function command(c) {
+  past.push(c); at = past.length;
+  try { say(c, (await send([c]))[0] || ""); } catch (e) { say(c, e.message, "bad"); }
+}
+$("cmdform").onsubmit = e => { e.preventDefault(); const c = $("cmd").value.trim(); if (c) { $("cmd").value = ""; command(c); } };
+$("cmd").onkeydown = e => {
+  if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+  e.preventDefault();
+  at = Math.min(Math.max(at + (e.key === "ArrowUp" ? -1 : 1), 0), past.length);
+  $("cmd").value = past[at] || "";
+};
+
+// ---- chat
+let models = [], keptModel = null;                // keptModel: the last choice, kept in this browser
+try { keptModel = localStorage.getItem("elurs-model"); } catch (e) {}
+function modelChosen() {
+  const m = models.find(x => x.id === $("model").value);
+  $("modelabout").textContent = "The engine works out each answer. " + (m ? `${m.name} only turns your question into a command and words the result, ${m.about}`
+    : "The model only turns your question into a command and words the result.");
+}
+async function chatModels() {
+  try {
+    const s = await (await post("/api/chat/models", {})).json(), before = $("model").value || keptModel;
+    models = s.models;
+    $("model").replaceChildren(...models.map(m => { const o = el("option", "", m.ready ? m.name : `${m.name} (needs Claude Code)`); o.value = m.id; o.disabled = !m.ready; return o; }));
+    const pick = models.find(m => m.ready && m.id === before) || models.find(m => m.ready);
+    if (!pick) { const o = el("option", "", "none yet"); o.value = ""; $("model").prepend(o); }
+    $("model").value = pick ? pick.id : "";
+    const link = el("a", "", "install Ollama"); link.href = "https://ollama.com/download"; link.target = "_blank"; link.rel = "noopener noreferrer";
+    $("modelhint").replaceChildren(...(s.ollama === "ready" ? [] : s.ollama === "empty" ? ["For a free model on this computer, run in the Terminal: ollama pull qwen3:8b"]
+      : ["For a free model on this computer, ", link, " and open it, then run in the Terminal: ollama pull qwen3:8b"]));
+    $("modelrow").hidden = false;
+  } catch (e) { $("modelrow").hidden = false; $("modelhint").textContent = e.message; }
+  modelChosen();
+}
+$("model").onchange = () => { keptModel = $("model").value; try { localStorage.setItem("elurs-model", keptModel); } catch (e) {} modelChosen(); };
+const questions = [], turnedOff = new Set();      // turnedOff: genes the person unticked
+async function chatState() {
+  try {
+    const s = await (await post("/api/chat/state", {})).json(), plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+    $("chatinfo").className = "dim";
+    $("chatinfo").textContent = (s.rules ? `Uses ${plural(s.rules, "accepted rule")} from ${s.record}.` : `No accepted rules yet in ${s.record || "the record"}. Make some in the Terminal: python3 -m genrule.pipeline my_sentences.csv`)
+      + (s.waiting ? ` Not used: ${plural(s.waiting, "rule")} that ${s.waiting === 1 ? "is" : "are"} not accepted.` : "");
+    $("chatleft").hidden = !s.left_out.length;
+    $("chatleft").replaceChildren(el("summary", "", `${plural(s.left_out.length, "accepted rule")} left out by the engine`), ...s.left_out.map(x => el("p", "dim", `${x.rule}: ${x.why}`)));
+    $("genebox").hidden = !s.inputs.length;
+    $("genes").replaceChildren(...s.inputs.map(g => {
+      const l = el("label"), c = el("input"); c.type = "checkbox"; c.value = g; c.checked = !turnedOff.has(g);
+      c.onchange = () => c.checked ? turnedOff.delete(g) : turnedOff.add(g);
+      l.append(c, el("span", "", g)); return l;
+    }));
+    $("asknow").disabled = !s.rules;
+  } catch (e) { $("chatinfo").className = "bad"; $("chatinfo").textContent = e.message; }
+}
+$("t-chat").onclick = () => { show("chat"); chatState(); chatModels(); };
+const VERDICT = { accept: "good", reject: "poor", unsure: "mild", covered: "mild" };
+function proofBox(a) {
+  const d = el("details", "proof"); d.open = true;
+  // each rule has its own box below, with the reason why it applies or not
+  const lines = a.lines.filter(t => !/^The rule .* (applies|does not apply)/.test(t));
+  d.append(el("summary", "", "Proof, from the engine"), ...lines.map(lineView));
+  for (const p of a.proof) {
+    const r = el("div", "rule"); r.append(ruleView(p.rule));
+    if (p.note) r.append(" ", el("span", "tag " + (p.note === "applies" ? "good" : "poor"), p.note));
+    for (const s of p.sources) {
+      const q = el("blockquote", "", `\u201c${s.sentence}\u201d`), tags = el("div", "tags");
+      tags.append(el("span", "tag", "Paper: " + (s.papers.join(", ") || "not given")), el("span", "tag", "Read by: " + s.readers.join(", ")),
+        el("span", "tag " + (VERDICT[s.judge] || ""), "Judge: " + s.judge), el("span", "tag " + (VERDICT[s.person] || ""), "Person: " + s.person));
+      q.append(tags); r.append(q);
+    }
+    d.append(r);
+  }
+  return d;
+}
+$("chatform").onsubmit = async e => {
+  e.preventDefault();
+  const question = $("question").value.trim();
+  if (!question || $("asknow").disabled) return;
+  const model = $("model").value;
+  if (!model) { $("modelhint").textContent = "Choose a model first."; return; }
+  const box = el("div", "qa"), said = el("div", "said dim", "Working on it...");
+  box.append(el("div", "ask", question), said); $("answers").prepend(box);
+  $("question").value = ""; $("asknow").disabled = true;
+  try {
+    const on = [...$("genes").querySelectorAll("input:checked")].map(c => c.value);
+    const a = await (await post("/api/chat", { question, on, model, earlier: questions.slice(-3) })).json();
+    if (a.warning) {
+      // the model missed a change: no answer, but a click asks the question in plainer words
+      said.className = "alert"; said.textContent = a.warning;
+      if (a.ask_instead) {
+        const b = el("button", "", a.ask_instead); b.type = "button";
+        b.onclick = () => { if ($("asknow").disabled) return; $("question").value = a.ask_instead; $("chatform").requestSubmit(); };
+        said.append(b);
+      }
+    } else { questions.push(question); said.className = "said"; said.textContent = a.answer; }
+    if (a.lines.length) { box.append(proofBox(a)); box.querySelector("summary").append(a.worded_by === "engine" ? ". Answer worded by the engine." : `. Answer worded by ${a.worded_by}.`); }
+  } catch (err) { said.className = "said bad"; said.textContent = err.message; }
+  $("asknow").disabled = false; $("question").focus();
+};
+document.querySelectorAll("[data-cmd]").forEach(b => b.onclick = () => command(b.dataset.cmd));
+</script>
+</body>
+</html>
