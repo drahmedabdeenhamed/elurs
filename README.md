@@ -11,6 +11,28 @@ the rule and the sentence behind it.
 
 ELURS is a research tool. It is not for medical decisions.
 
+## Manuscript
+
+**ELURS: An AI-Driven Engine for Inferring Boolean Regulatory Rules from Text**
+
+**Abstract.** Rule engines draw conclusions from explicit IF-THEN rules, and each conclusion can be traced to the rules
+behind it. In Boolean models of gene regulation and disease, however, the rules are scattered across the literature and
+laborious to extract by hand. ELURS converts sentences from the literature into interpretable IF-THEN rules that can be
+reviewed by a human. Two independent readers, a deterministic look-up and a language model (Qwen3 8B), find rules in each
+sentence. A separate Claude judge then checks whether the sentence supports each rule. The engine reasons with the accepted
+rules by forward chaining, and it shows the rule, the sentence and the verdict behind each answer, so that a person can
+assess the evidence. We present the complete workflow, from reading a sentence to a proof that a person can verify. The rule
+learner was trained on the logic of 40 non-human Boolean models and KEGG pathway structures; training, comparisons and
+ablations are reported in a follow-up study. We evaluated the two readers on 250 sentences from published papers, with 330
+claims curated in SIGNOR: the look-up found 21% of the claims and Qwen3 8B found 39%. The judge rejected 98% of deliberately
+altered rules but accepted only 77% of curated claims, below the pre-specified threshold of 80%. The engine captures the
+provenance of each rule and its answer, and traces them back to the original sentence. ELURS is available via a web interface
+and also executable on a terminal to run on the user's own computer. The code is available at
+https://github.com/drahmedabdeenhamed/elurs.
+
+**Keywords:** rule extraction, Boolean models, literature mining, language models, forward chaining, provenance,
+interpretable AI.
+
 ## Quick start
 
 You need Python 3.10 or newer. Nothing else is required for the word-based rules, the engine and the web page.
