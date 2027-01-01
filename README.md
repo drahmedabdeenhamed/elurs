@@ -15,6 +15,8 @@ ELURS is a research tool. It is not for medical decisions.
 
 **ELURS: An AI-Driven Engine for Inferring Boolean Regulatory Rules from Text**
 
+*Manuscript under review.*
+
 **Abstract.** Rule engines draw conclusions from explicit IF-THEN rules, and each conclusion can be traced to the rules
 behind it. In Boolean models of gene regulation and disease, however, the rules are scattered across the literature and
 laborious to extract by hand. ELURS converts sentences from the literature into interpretable IF-THEN rules that can be
